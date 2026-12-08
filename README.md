@@ -37,6 +37,7 @@
 | `model` | JPA-сущности |
 | `dto` / `mapper` / `converter` | транспорт и маппинг между слоями |
 | `security` | JWT, ротация refresh-токенов, хранилище `refresh_tokens` |
+| `mail` / `event` | письма пользователям и доменные события, которые их порождают |
 | `config` | конфигурация (Security, JWT, cookie, locale, Inertia) |
 | `validator` | валидация |
 | `handler` | обработка ошибок |
@@ -50,6 +51,15 @@
 - Per-session logout (гасит семейство токенов), глобальный отзыв через `tokenVersion`.
 - Детали и план релиза — [docs/specs/1215-refresh-token-rotation.md](docs/specs/1215-refresh-token-rotation.md).
 
+## Почта
+
+- Письма — HTML из FreeMarker-шаблонов `src/main/resources/templates/email/*.ftlh`, отправка асинхронная, после коммита транзакции.
+- SMTP задаётся переменными `SPRING_MAIL_HOST` / `SPRING_MAIL_PORT` / `SPRING_MAIL_USERNAME` / `SPRING_MAIL_PASSWORD`,
+  отправитель — `APP_MAIL_FROM`, адрес сайта для ссылок — `APP_PUBLIC_URL` (см. `.env.example`).
+- Без `SPRING_MAIL_HOST` приложение стартует, письма не отправляются, а пишутся в лог (тело — на уровне DEBUG).
+- Сброс пароля (#793) использует те же настройки SMTP, но пока шлёт plain-text через `service/mail/PasswordResetMailer`.
+- Детали — [docs/specs/787-email-infrastructure.md](docs/specs/787-email-infrastructure.md).
+
 ## Спеки по issue
 
 Детальные планы/дизайны по задачам лежат в `docs/specs/<номер>-<имя>.md`. Меняется логика системы — обновляй и этот README, и спеку.
@@ -58,6 +68,7 @@
 |---|---|
 | #1215 — ротация и отзыв refresh-токенов | [docs/specs/1215-refresh-token-rotation.md](docs/specs/1215-refresh-token-rotation.md) |
 | #1307 — переезд cv.hexlet.io на новый стек | [docs/specs/migration-cv-hexlet-io.md](docs/specs/migration-cv-hexlet-io.md) |
+| #787 — email-инфраструктура | [docs/specs/787-email-infrastructure.md](docs/specs/787-email-infrastructure.md) |
 
 ## Быстрый старт
 
