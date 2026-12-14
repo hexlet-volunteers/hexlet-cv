@@ -15,16 +15,6 @@ report:
 deps-update:
 	./gradlew refreshVersions
 
-ci-setup:
-	echo "Updating packages..."
-	sudo apt-get update -y
-
-	echo "Setting up Java..."
-	sudo apt-get install -y openjdk-17-jdk
-
-	echo "Setting up Gradle..."
-	sudo apt-get install -y gradle
-
 check:
 	./gradlew clean test
 

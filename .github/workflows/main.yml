@@ -19,6 +19,12 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-      - run: make ci-setup
+      # JDK пиним явно: на ubuntu-latest дефолтная Java меняется вместе с образом раннера,
+      # а Gradle 8.14 на JDK 25 не запускается. Версия совпадает с toolchain и Dockerfile.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '24'
+      - uses: gradle/actions/setup-gradle@v4
       - run: make check
       - run: make lint
