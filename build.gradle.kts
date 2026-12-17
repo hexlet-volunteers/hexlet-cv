@@ -41,6 +41,9 @@ dependencies {
     implementation(libs.springBootDevtools)
     implementation(libs.springBootConfigProcessor)
 
+    // Mail: шаблоны писем (spring-boot-starter-mail подключён выше, нужен и сбросу пароля)
+    implementation(libs.freemarker)
+
     // OpenAPI
     implementation(libs.springdocOpenapiUi)
 
@@ -66,6 +69,7 @@ dependencies {
     // Tests
     testImplementation(libs.springBootStarterTest)
     testImplementation(libs.springSecurityTest)
+    testImplementation(libs.greenmailJunit5)
     testImplementation(platform(libs.junitBom))
     testImplementation(libs.junitJupiter)
     testRuntimeOnly(libs.junitPlatformLauncher)

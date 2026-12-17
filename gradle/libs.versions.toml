@@ -51,6 +51,8 @@ jackson-jsr310 = "2.18.2"
 
 openapiGenerator = "7.25.0"
 
+greenmail = "2.1.3"
+
 
 
 [libraries]
@@ -91,6 +93,10 @@ mapstructProcessor = { module = "org.mapstruct:mapstruct-processor", version.ref
 # Database
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+# Mail
+freemarker = { module = "org.freemarker:freemarker" }
+greenmailJunit5 = { module = "com.icegreen:greenmail-junit5", version.ref = "greenmail" }
 
 # JUnit
 junitBom = { module = "org.junit:junit-bom", version.ref = "junit-bom" }

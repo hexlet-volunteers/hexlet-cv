@@ -19,6 +19,21 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
+  # SMTP задаётся переменными SPRING_MAIL_HOST, SPRING_MAIL_PORT, SPRING_MAIL_USERNAME,
+  # SPRING_MAIL_PASSWORD. Пока хост не задан, письма не отправляются, а пишутся в лог.
+  # Хост здесь намеренно не объявлен: даже пустое значение включает SMTP-клиент Spring Boot.
+  mail:
+    properties:
+      mail:
+        smtp:
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  # FreeMarker нужен только для писем (см. EmailTemplateRenderer), MVC-представления отключены
+  freemarker:
+    enabled: false
+
   jpa:
     show-sql: false
     generate-ddl: true
@@ -45,6 +60,7 @@ app:
   public-url: ${APP_PUBLIC_URL:http://localhost:5173}
   mail:
     from: ${APP_MAIL_FROM:noreply@hexlet.io}
+    from-name: Хекслет Карьера
   audit:
     # Читается напрямую logback-spring.xml, аппендер поднимается только в профиле prod
     file:
